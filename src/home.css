@@ -1,0 +1,197 @@
+.home-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 20% 15%, rgba(201,180,170,0.25), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(214,188,198,0.18), transparent 42%),
+    linear-gradient(180deg, #f5f1ed 0%, #ece7e2 100%);
+}
+
+/* subtle chain-link fence texture */
+.home-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(45deg, transparent 46%, rgba(70,55,55,0.22) 48%, transparent 50%),
+    linear-gradient(-45deg, transparent 46%, rgba(70,55,55,0.22) 48%, transparent 50%);
+
+  background-size: 42px 42px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.18),
+    rgba(0,0,0,0.05) 40%,
+    transparent 75%
+  );
+}
+
+
+/* HEADER */
+
+.home-header {
+  margin-top: 2rem;
+  text-align: center;
+  transform: translateX(25px);
+  animation: fadeDown 0.8s ease both;
+}
+
+.signature-image {
+  max-width: 500px;
+  width: 90%;
+  height: auto;
+
+  transform: scale(1.1) rotate(2deg);
+
+  filter:
+    drop-shadow(0 12px 18px rgba(50,35,35,0.08))
+    drop-shadow(0 2px 2px rgba(255,255,255,0.5));
+}
+
+
+/* GRID */
+
+.button-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3rem;
+  max-width: 1000px;
+  padding: 0 1rem;
+
+  animation: fadeUp 1s ease both;
+  animation-delay: 0.15s;
+}
+
+
+/* BUTTON ITEMS */
+
+.button-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 200px;
+
+  animation: fadeUp 1s ease both;
+}
+
+
+/* gentle staggered layout offsets */
+
+.item-1 {
+  transform: rotate(-1deg);
+  animation-delay: 0.15s;
+}
+
+.item-2 {
+  transform: rotate(2deg) translateY(50px);
+  animation-delay: 0.3s;
+}
+
+.item-3 {
+  transform: rotate(-3deg) translateY(-5px);
+  animation-delay: 0.45s;
+}
+
+.item-4 {
+  transform: rotate(1.5deg) translateY(25px) translateX(-10px);
+  animation-delay: 0.6s;
+}
+
+
+/* IMAGE STYLE */
+
+.button-item img {
+  width: 100%;
+  max-width: 180px;
+  height: auto;
+
+  filter: drop-shadow(0 14px 22px rgba(60,45,45,0.12));
+}
+
+.item-3 img {
+  transform: scale(0.8) rotate(2.5deg);
+}
+
+.item-4 img {
+  transform: scale(0.9) rotate(-1deg);
+}
+
+
+/* LABEL STYLE */
+
+.button-item p {
+  margin-top: 0.6rem;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 0.04em;
+  color: #1f1919;
+}
+
+
+/* LOAD-IN ANIMATION */
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateX(25px) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(25px) translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+  .button-item {
+    max-width: 120px;
+  }
+
+  .button-item p {
+    font-size: 0.9rem;
+  }
+
+  .signature-image {
+    transform: scale(1.02) rotate(1.5deg);
+  }
+
+  .item-1,
+  .item-2,
+  .item-3,
+  .item-4 {
+    transform: none;
+  }
+
+  .item-3 img {
+    transform: scale(0.9);
+  }
+
+  .item-4 img {
+    transform: scale(0.95);
+  }
+}
