@@ -167,6 +167,14 @@ export default function AdminDashboard() {
               <button
                 type="button"
                 className="admin-button admin-button-secondary"
+                onClick={() => navigate("/admin/cv")}
+                disabled={saving}
+              >
+                Manage CV
+              </button>
+              <button
+                type="button"
+                className="admin-button admin-button-secondary"
                 onClick={handleReset}
                 disabled={!hasUnsavedChanges || saving}
               >

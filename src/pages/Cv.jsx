@@ -1,7 +1,55 @@
+import { useEffect, useMemo, useState } from "react";
 import Layout from "../components/Layout";
-import { Link } from "react-router-dom";
+import { fetchPublishedCvEntries } from "../lib/cv";
+
+function renderEntry(entry) {
+  if (entry.year) {
+    return `${entry.year} — ${entry.body}`;
+  }
+  return entry.body;
+}
 
 export default function Cv() {
+  const [entries, setEntries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadCv() {
+      try {
+        setLoading(true);
+        setErrorMessage("");
+        const rows = await fetchPublishedCvEntries();
+
+        if (!isMounted) return;
+        setEntries(rows);
+      } catch (error) {
+        console.error("Failed to load CV entries:", error);
+        if (!isMounted) return;
+        setErrorMessage(error.message || "Failed to load CV.");
+      } finally {
+        if (isMounted) setLoading(false);
+      }
+    }
+
+    loadCv();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const grouped = useMemo(() => {
+    return {
+      bio: entries.filter((entry) => entry.section === "bio"),
+      statement: entries.filter((entry) => entry.section === "statement"),
+      education: entries.filter((entry) => entry.section === "education"),
+      exhibitions: entries.filter((entry) => entry.section === "exhibitions"),
+    };
+  }, [entries]);
+
   return (
     <Layout>
       <div
@@ -13,96 +61,86 @@ export default function Cv() {
           lineHeight: 1.6,
         }}
       >
-        <section
-          className="bio"
-          style={{
-            marginBottom: "2rem",
-            fontSize: "0.95rem",
-          }}
-        >
-          <div>Currently lives and works in Richmond, Virginia</div>
-        </section>
+        {loading && <p>Loading CV...</p>}
+        {!loading && errorMessage && <p>{errorMessage}</p>}
 
-        <section
-          className="statement"
-          style={{
-            marginBottom: "2rem",
-            fontSize: "0.95rem",
-          }}
-        >
-          <div
-            style={{
-              fontWeight: "bold",
-              marginBottom: "0.5rem",
-              textDecoration: "underline",
-            }}
-          >
-            Artist Statement
-          </div>
-          <p>
-            My work explores the topics of obscurity by visually researching the
-            impact objects have on self-image and memory. I am fascinated by how
-            our possessions shape our perceptions of life — through trinkets,
-            momentos, worn-out clothing, family heirlooms, hankerchiefs — and
-            how they are more than objects. These objects hold memories, ideas,
-            and become an extension of oneself, becoming mirrors of identity.
-            Objects and memories will transform over time, casting a patina of
-            misremembering while the memory gradually fades and the object wears.
-          </p>
-        </section>
+        {!loading && !errorMessage && (
+          <>
+            {grouped.bio.length > 0 && (
+              <section
+                className="bio"
+                style={{ marginBottom: "2rem", fontSize: "0.95rem" }}
+              >
+                {grouped.bio.map((entry) => (
+                  <div key={entry.id}>{entry.body}</div>
+                ))}
+              </section>
+            )}
 
-        <section
-          className="education"
-          style={{
-            marginBottom: "2rem",
-            fontSize: "0.95rem",
-          }}
-        >
-          <div
-            style={{
-              fontWeight: "bold",
-              marginBottom: "0.5rem",
-              textDecoration: "underline",
-            }}
-          >
-            Education
-          </div>
-          <p>
-            2025 — BFA Painting and Printmaking, Virginia Commonwealth
-            University, Richmond, VA
-          </p>
-        </section>
+            {grouped.statement.length > 0 && (
+              <section
+                className="statement"
+                style={{ marginBottom: "2rem", fontSize: "0.95rem" }}
+              >
+                <div
+                  style={{
+                    fontWeight: "bold",
+                    marginBottom: "0.5rem",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {grouped.statement[0].title || "Artist Statement"}
+                </div>
 
-        <section
-          className="exhibitions"
-          style={{
-            marginBottom: "2rem",
-            fontSize: "0.95rem",
-          }}
-        >
-          <div
-            style={{
-              fontWeight: "bold",
-              marginBottom: "0.5rem",
-              textDecoration: "underline",
-            }}
-          >
-            Exhibitions
-          </div>
-          <p>
-            2025 — Painting and Printmaking Spring Salon Show, Richmond, VA
-            <br />
-            2025 — Chat, Is this Real?, The Anderson Gallery, Richmond, VA
-            [upcoming]
-            <br />
-            2025 — All you can eat buffet, Murray M. Depillars Gallery,
-            Richmond, VA
-            <br />
-            2025 — Painting and Printmaking Spring Salon Show, Richmond, VA
-          </p>
-        </section>
+                {grouped.statement.map((entry) => (
+                  <p key={entry.id}>{entry.body}</p>
+                ))}
+              </section>
+            )}
 
-        
+            {grouped.education.length > 0 && (
+              <section
+                className="education"
+                style={{ marginBottom: "2rem", fontSize: "0.95rem" }}
+              >
+                <div
+                  style={{
+                    fontWeight: "bold",
+                    marginBottom: "0.5rem",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {grouped.education[0].title || "Education"}
+                </div>
+
+                {grouped.education.map((entry) => (
+                  <p key={entry.id}>{renderEntry(entry)}</p>
+                ))}
+              </section>
+            )}
+
+            {grouped.exhibitions.length > 0 && (
+              <section
+                className="exhibitions"
+                style={{ marginBottom: "2rem", fontSize: "0.95rem" }}
+              >
+                <div
+                  style={{
+                    fontWeight: "bold",
+                    marginBottom: "0.5rem",
+                    textDecoration: "underline",
+                  }}
+                >
+                  {grouped.exhibitions[0].title || "Exhibitions"}
+                </div>
+
+                {grouped.exhibitions.map((entry) => (
+                  <p key={entry.id}>{renderEntry(entry)}</p>
+                ))}
+              </section>
+            )}
+          </>
+        )}
       </div>
     </Layout>
   );

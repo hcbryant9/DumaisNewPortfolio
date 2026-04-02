@@ -5,7 +5,9 @@ import Portfolio from "./pages/Portfolio";
 import Cv from "./pages/Cv";
 import Contact from "./pages/Contact";
 import Shop from "./pages/Shop";
-
+import AdminCvDashboard from "./pages/AdminCvDashboard";
+import AdminCvCreate from "./pages/AdminCvCreate";
+import AdminCvEdit from "./pages/AdminCvEdit";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminUpload from "./pages/AdminUpload";
@@ -22,11 +24,37 @@ export default function App() {
       <Route path="/cv" element={<Cv />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="/shop" element={<Shop />} />
-
+      
       {/* Admin login (public) */}
       <Route path="/admin/login" element={<AdminLogin />} />
 
       {/* Protected admin routes */}
+      <Route
+        path="/admin/cv"
+        element={
+          <ProtectedAdminRoute>
+            <AdminCvDashboard />
+          </ProtectedAdminRoute>
+        }
+      />
+
+      <Route
+        path="/admin/cv/new"
+        element={
+          <ProtectedAdminRoute>
+            <AdminCvCreate />
+          </ProtectedAdminRoute>
+        }
+      />
+
+      <Route
+        path="/admin/cv/edit/:id"
+        element={
+          <ProtectedAdminRoute>
+            <AdminCvEdit />
+          </ProtectedAdminRoute>
+        }
+      />
       <Route
         path="/admin"
         element={
